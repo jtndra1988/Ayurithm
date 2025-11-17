@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:16
+    container_name: ayurithm_db
+    environment:
+      POSTGRES_DB: ayurithm
+      POSTGRES_USER: ayurithm_user
+      POSTGRES_PASSWORD: ayurithm_password
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"   # external 5433 -> internal 5432
+    networks:
+      - ayurithm_net
+
+  backend:
+    build:
+      context: ..
+      dockerfile: infra/backend.Dockerfile
+    container_name: ayurithm_backend
+    env_file:
+      - ../backend/.env
+    depends_on:
+      - db
+      - ai-engine
+    ports:
+      - "8200:8000"
+    networks:
+      - ayurithm_net
+
+  ai-engine:
+    build:
+      context: ..
+      dockerfile: infra/ai-engine.Dockerfile
+    container_name: ayurithm_ai_engine
+    ports:
+      - "8201:8001"
+    networks:
+      - ayurithm_net
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: infra/frontend.Dockerfile
+    container_name: ayurithm_frontend
+    environment:
+      - NEXT_PUBLIC_BACKEND_URL=http://localhost:8000
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    networks:
+      - ayurithm_net
+
+volumes:
+  db_data:
+
+networks:
+  ayurithm_net:
+    driver: bridge

@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "Ayurithm-ai-engine"
+version = "0.1.0"
+description = "AI Engine for Ayurithm + (triage, diagnosis, NLP, genomics)"
+authors = ["Jiten <jtndra1988@gmail.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.115.0"
+uvicorn = {extras = ["standard"], version = "^0.30.0"}
+pydantic = "^2.7.0"
+pydantic-settings = "^2.3.0"
+numpy = "^1.26.0"
+scikit-learn = "^1.5.0"
+transformers = "^4.42.0"
+torch = "^2.3.0"
+
+[tool.poetry.group.dev.dependencies]
+black = "^24.0.0"
+isort = "^5.13.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
